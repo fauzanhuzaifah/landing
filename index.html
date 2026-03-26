@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaturaGlow - Sabun Alami Premium</title>
+    <meta name="description" content="Jual sabun alami premium dari minyak zaitun dan madu hutan. Mengandung bahan alami berkhasiat untuk melembutkan dan mencerahkan kulit. Beli sekarang!">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Warna & Reset */
+        :root {
+            --primary-color: #556B2F; /* Hijau Zaitun */
+            --secondary-color: #DAA520; /* Emas Madu */
+            --bg-color: #FDFBF7; /* Krem Putih */
+            --text-color: #333;
+            --light-text: #666;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Lato', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+
+        /* Container */
+        .container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+        /* Header */
+        header { padding: 20px 0; text-align: center; border-bottom: 1px solid #eee; background: #fff; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--primary-color); font-weight: 700; letter-spacing: 1px; }
+        .tagline { font-size: 12px; color: var(--light-text); letter-spacing: 2px; text-transform: uppercase; }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: radial-gradient(circle, #fff 0%, #f0f4e8 100%);
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 15px; color: #2c3e50; }
+        .hero p { max-width: 600px; margin: 0 auto 30px; color: var(--light-text); }
+        
+        /* Product Grid */
+        .products-section { padding: 60px 20px; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 40px; color: var(--primary-color); }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .product-content { padding: 25px; }
+        .product-badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; }
+        .badge-zaitun { background: #e8f5e9; color: #2e7d32; }
+        .badge-madu { background: #fff8e1; color: #f57f17; }
+        
+        .product-title { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 10px; }
+        .product-desc { font-size: 14px; color: var(--light-text); margin-bottom: 15px; }
+        
+        .benefit-list { list-style: none; margin-bottom: 20px; }
+        .benefit-list li { font-size: 14px; margin-bottom: 5px; padding-left: 20px; position: relative; }
+        .benefit-list li::before { content: '✔'; position: absolute; left: 0; color: var(--primary-color); font-size: 12px; }
+
+        .price-box { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; }
+        .price { font-size: 20px; font-weight: 700; color: var(--secondary-color); }
+        .btn-buy {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-buy:hover { background: #3d4f28; }
+
+        /* Science Section */
+        .science-section {
+            background: #fff;
+            padding: 60px 20px;
+        }
+        .science-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .science-card { background: #f9f9f9; padding: 20px; border-radius: 10px; border-left: 4px solid var(--secondary-color); }
+        .science-card h4 { margin-bottom: 10px; color: var(--primary-color); }
+        .science-card p { font-size: 13px; color: var(--light-text); }
+
+        /* Testimonial & FAQ (Accordions) */
+        .testimonial-section { padding: 60px 20px; background: #f0f4e8; }
+        .testi-box { background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; font-style: italic; }
+
+        /* Footer */
+        footer { background: #333; color: #aaa; text-align: center; padding: 40px 20px; font-size: 13px; }
+        footer a { color: var(--secondary-color); text-decoration: none; }
+
+        /* Floating Button */
+        .float-wa {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #25D366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; text-align: center; line-height: 60px;
+            font-size: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 999; text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .price-box { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .btn-buy { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">NaturaGlow</div>
+        <div class="tagline">Pure Organic Skincare</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Rahasia Kulit Sehat dari Alam <br>Minyak Zaitun & Madu Hutan</h1>
+            <p>Nikmati perpaduan sempurna bahan alami pilihan dengan aroma terapeutik bunga melati dan rempah nusantara. Bebas bahan kimia keras, aman untuk semua jenis kulit.</p>
+            <a href="#products" style="text-decoration: none; color: var(--primary-color); font-weight: bold; border-bottom: 2px solid var(--primary-color);">Lihat Koleksi ➜</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Pilihan Varian Premium</h2>
+            <div class="product-grid">
+
+                <!-- Produk 1: Zaitun Melati -->
+                <div class="product-card">
+                    <img src="zaitun.jpeg" alt="Sabun zaitun Melati" class="product-img">
+                    <div class="product-content">
+                        <span class="product-badge badge-zaitun">Hydrating Series</span>
+                        <h3 class="product-title">Sabun Zaitun Aroma Melati</h3>
+                        <p class="product-desc">Perpaduan Minyak Zaitun Premium (Extra Virgin) dengan sentuhan minyak esensial bunga melati asli. Tekstur lembut untuk kulit kering.</p>
+                        
+                        <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                            <strong>Bahan Utama:</strong><br>
+                            <span style="font-size: 13px;">Minyak Zaitun, Sodium Hydroxide, Air Mawar, Minyak Melati.</span>
+                        </div>
+
+                        <ul class="benefit-list">
+                            <li>Melembapkan kulit hingga 24 jam</li>
+                            <li>Anti-oksidan tinggi mencegah penuaan</li>
+                            <li>Aroma melati menenangkan pikiran</li>
+                        </ul>
+
+                        <div class="price-box">
+                            <div class="price">Rp 45.000</div>
+                            <a href="https://wa.me/6281321225817?text=Halo%20Kak,%20mau%20pesan%20Sabun%20Zaitun%20Melati" class="btn-buy">Beli Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produk 2: Madu Melati -->
+                <div class="product-card">
+                    <img src="madu.jpeg" alt="Sabun Madu Melati" class="product-img">
+                    <div class="product-content">
+                        <span class="product-badge badge-madu">Brightening Series</span>
+                        <h3 class="product-title">Sabun Madu Aroma Melati</h3>
+                        <p class="product-desc">Kombinasi Madu Hutan Asli yang kaya enzim dengan racikan rempah dan aroma melati. Membersihkan sekaligus mencerahkan kulit kusam.</p>
+
+                        <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                            <strong>Bahan Utama:</strong><br>
+                            <span style="font-size: 13px;">Madu Hutan, Minyak Kelapa, Serbuk Rempah, Minyak Melati.</span>
+                        </div>
+
+                        <ul class="benefit-list">
+                            <li>Mencerahkan kulit kusam secara alami</li>
+                            <li>Anti-bakteri untuk jerawat & komedo</li>
+                            <li>Exfoliator alami dari rempah-rempah</li>
+                        </ul>
+
+                        <div class="price-box">
+                            <div class="price">Rp 48.000</div>
+                            <a href="https://wa.me/6281321225817?text=Halo%20Kak,%20mau%20pesan%20Sabun%20Madu%20Melati" class="btn-buy">Beli Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Science Section (Tinjauan Sains) -->
+    <section class="science-section">
+        <div class="container">
+            <h2 class="section-title">Tinjauan Ilmiah Bahan Aktif</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666;">Kami tidak hanya menjual kecantikan, tapi juga sains di baliknya.</p>
+            
+            <div class="science-grid">
+                <div class="science-card">
+                    <h4>🫒 Minyak Zaitun (Olea Europaea)</h4>
+                    <p><strong>Kandungan Sains:</strong> Kaya akan <em>Asam Oleat</em> (Omega-9) dan <em>Polifenol</em>. Asam oleat memiliki struktur mirip dengan minyak alami kulit manusia (sebum), memungkinkan penetrasi yang dalam tanpa menyumbat pori. Polifenol bertindak sebagai anti-oksidan kuat untuk melawan radikal bebas penyebab penuaan dini.</p>
+                </div>
+
+                <div class="science-card">
+                    <h4>🍯 Madu Hutan (Natural Honey)</h4>
+                    <p><strong>Kandungan Sains:</strong> Mengandung enzim <em>Glucose Oxidase</em> yang menghasilkan Hidrogen Peroksida alami (disinfektan ringan). pH madu yang asam (3.4-4.5) membantu menyeimbangkan microbiome kulit, mencegah pertumbuhan bakteri penyebab jerawat (Cutibacterium acnes).</p>
+                </div>
+
+                <div class="science-card">
+                    <h4>🌸 Aroma Melati (Jasminum Sambac)</h4>
+                    <p><strong>Kandungan Sains:</strong> Mengandung senyawa <em>Benzyl Acetate</em> dan <em>Indole</em>. Dalam aromaterapi, senyawa ini terbukti merangsang sistem saraf parasimpatis, menurunkan hormon stres kortisol, dan meningkatkan mood (relaxation effect).</p>
+                </div>
+
+                <div class="science-card">
+                    <h4>🌿 Rempah Nusantara</h4>
+                    <p><strong>Kandungan Sains:</strong> Kombinasi rempah (seperti Kayu Manis atau Cengkeh) mengandung <em>Eugenol</em> dan <em>Cinnamaldehyde</em>. Senyawa ini berfungsi sebagai eksfoliator alami (mengangkat sel kulit mati) dan meningkatkan sirkulasi darah di permukaan kulit untuk efek glowing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="testimonial-section">
+        <div class="container">
+            <h2 class="section-title">Apa Kata Mereka?</h2>
+            <div class="testi-box">
+                <p>""Kulit saya sensitif dan mudah gatal pakai sabun kimia. Setelah pakai Sabun Zaitun NaturaGlow, kulit terasa lembab tanpa perlu lotion tebal. Aroma melatinya juga bikin rileks.""</p>
+                <strong>- Anisa, Jakarta (Pemilik Kulit Sensitif)</strong>
+            </div>
+            <div class="testi-box">
+                <p>""Sabun Madunya luar biasa. Jerawat di punggung saya berangsur hilang dalam 2 minggu pemakaian. Pori-pori terasa lebih bersih dan wangi rempahnya subtle, tidak menyengat.""</p>
+                <strong - Budi, Bandung (Aktif Berolahraga)</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>NaturaGlow Official</strong></p>
+            <p>Bogor | CS: 0813-2122-5817</p>
+            <p style="margin-top: 10px;">BPOM RI : NA123456789 | Halal</p>
+            <p style="margin-top: 20px;">© 2024 NaturaGlow. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/6281321225817?text=Halo%20Kak,%20saya%20tertarik%20dengan%20Sabun%20Alami" class="float-wa">💬</a>
+
+</body>
+</html>
